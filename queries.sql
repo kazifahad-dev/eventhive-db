@@ -1,11 +1,5 @@
--- =====================================================================
--- EventHive · B8A3 · queries.sql  (PostgreSQL)
--- =====================================================================
+-- Query 1 · Booking history -- 
 
--- ---------------------------------------------------------------------
--- Query 1 · Booking history
--- INNER JOIN across bookings, users and events. Cancelled bookings included.
--- ---------------------------------------------------------------------
 SELECT
     b.id             AS booking_id,
     u.name           AS attendee_name,
@@ -19,10 +13,8 @@ INNER JOIN users  AS u ON u.id = b.attendee_id
 INNER JOIN events AS e ON e.id = b.event_id
 ORDER BY b.id ASC;
 
--- ---------------------------------------------------------------------
--- Query 2 · Events with no booking history
--- NOT EXISTS: any booking (even cancelled) counts as history.
--- ---------------------------------------------------------------------
+-- Query 2 · Events with no booking history -- 
+
 SELECT
     e.id       AS event_id,
     e.title    AS title,
@@ -35,10 +27,9 @@ WHERE NOT EXISTS (
 )
 ORDER BY e.id ASC;
 
--- ---------------------------------------------------------------------
--- Query 3 · Available tech events
--- Fixed cutoff: 2027-02-01 09:00 Dhaka time (UTC+06).
--- ---------------------------------------------------------------------
+
+-- Query 3 · Available tech events --
+
 SELECT
     e.id              AS event_id,
     e.title           AS title,
@@ -50,11 +41,9 @@ WHERE e.category = 'tech'
   AND e.date >= TIMESTAMPTZ '2027-02-01 09:00:00+06'
 ORDER BY e.date ASC, e.id ASC;
 
--- ---------------------------------------------------------------------
--- Query 4 · Ticket sales and revenue
--- Only confirmed bookings; only events with more than two of them.
--- Grouped by event id (not title) so same-title events stay separate.
--- ---------------------------------------------------------------------
+
+-- Query 4 · Ticket sales and revenue -- 
+
 SELECT
     e.id                  AS event_id,
     e.title               AS title,
