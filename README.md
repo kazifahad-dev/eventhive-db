@@ -150,7 +150,7 @@ psql -d eventhive -f queries.sql
 
 ## Viva Video
 
-PASTE_YOUR_VIDEO_LINK_HERE
+[(https://drive.google.com/drive/folders/1qbXwiUMUhnItfau2xgd5tz1QHphpZY3b)]
 
 ## Conclusion
 
